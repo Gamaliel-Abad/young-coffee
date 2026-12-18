@@ -18,6 +18,20 @@ npm run check      # validación de Astro + TypeScript (astro check)
 
 Dependencias: `astro` (framework) y, solo para validación, `@astrojs/check` y `typescript`. No hay React, Tailwind ni librerías de UI.
 
+## Despliegue en Cloudflare (Workers)
+
+El sitio es **100 % estático** (Astro `output: "static"`): no usa adaptador de Cloudflare ni Worker de SSR. La raíz incluye `wrangler.jsonc` con:
+
+```jsonc
+{
+  "name": "young-coffee",
+  "compatibility_date": "2026-12-18",
+  "assets": { "directory": "./dist" }
+}
+```
+
+Así, `npm run build` genera `dist/` y `wrangler deploy` (el comando que ejecuta Cloudflare Workers Builds) publica esa carpeta como **assets estáticos**, sin buscar un entry-point de Worker. El archivo evita que Wrangler intente autoconfigurar el proyecto con `astro add cloudflare` (que en un sitio estático no genera `_worker.js` y terminaba en `Missing entry-point to Worker script or to assets directory`). Para desplegar manualmente: `npm run build` y luego `npx wrangler deploy` (o `npx wrangler deploy --dry-run` para validar sin publicar).
+
 ## Páginas
 
 | Ruta | Secciones (en orden) |
@@ -32,7 +46,7 @@ Header, footer, `<head>` (SEO, canonical, Open Graph, favicon) y el ajuste de al
 ```text
 ├── Contexto_negocio.md / Direccion_diseno.md   # Documentos originales (intactos)
 ├── Logotipo.png, Menu.png, hub_*.jpg, producto_*.jpg, nueva_imagen.jpg  # Originales (intactos)
-├── astro.config.mjs, package.json, tsconfig.json
+├── astro.config.mjs, package.json, tsconfig.json, wrangler.jsonc  # wrangler.jsonc: deploy estático en Cloudflare Workers
 ├── _archivo/                    # Archivo local fuera del build (ignorado por git):
 │                                #   Fase 1 estructural + propuestas A/B/D y comparador
 ├── public/

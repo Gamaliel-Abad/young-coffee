@@ -60,5 +60,7 @@ Desktop.ini
 $RECYCLE.BIN/
 
 # ── Despliegue (si se agrega configuración local de plataformas) ──────────
+.wrangler/
+.dev.vars
 .vercel/
 .netlify/

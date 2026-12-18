@@ -1,0 +1,11 @@
+{
+  // Configuración de Cloudflare Workers para el sitio estático de YOUNG COFFEE.
+  // `wrangler deploy` sube el contenido de ./dist (generado por `npm run build`)
+  // como assets estáticos. No lleva "main": el sitio es 100 % estático (Astro
+  // output: "static") y no necesita un Worker de SSR ni el adaptador de Cloudflare.
+  "name": "young-coffee",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./dist"
+  }
+}
