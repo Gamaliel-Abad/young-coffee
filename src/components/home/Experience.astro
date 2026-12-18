@@ -1,0 +1,36 @@
+---
+import { experience } from '../../data/experience';
+---
+
+<section id="experiencia" class="yc-section yc-exp" aria-labelledby="yc-exp-title">
+  <div class="yc-container">
+    <div class="yc-exp__top">
+      <h2 id="yc-exp-title" class="yc-h2">Tu café, tu ritmo, tu espacio.</h2>
+      <p class="yc-exp__concept">{experience.spaceConcept}</p>
+    </div>
+
+    <div class="yc-envs">
+      {
+        experience.environments.map((environment, index) => (
+          <article class:list={['yc-env', `yc-env--${index + 1}`]}>
+            <h3>{environment.name}</h3>
+            <p>{environment.description}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="yc-exp__features">
+      <h3 class="yc-h3">Características del establecimiento</h3>
+      <ul class="yc-chips" role="list">
+        {
+          experience.features.map((feature) => (
+            <li>
+              <strong>{feature.name}:</strong> {feature.value}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

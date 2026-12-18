@@ -1,0 +1,48 @@
+---
+import { site } from '../../data/site';
+import { contact } from '../../data/contact';
+import { backgrounds } from '../../data/media';
+
+const ctaBg = backgrounds.cta;
+---
+
+<section class="yc-cta" aria-labelledby="yc-cta-title">
+  <picture class="yc-cta__media">
+    <source media="(min-width: 48rem)" srcset={ctaBg.desktop.src} />
+    <img
+      src={ctaBg.mobile.src}
+      alt={ctaBg.alt}
+      width={ctaBg.mobile.width}
+      height={ctaBg.mobile.height}
+      loading="lazy"
+    />
+  </picture>
+  <div class="yc-container yc-cta__inner">
+    <div class="yc-cta__copy">
+      <h2 id="yc-cta-title" class="yc-cta__title">{site.mainMessage}</h2>
+      <p class="yc-cta__lead">
+        Haz una pausa. Encuentra inspiración. Visítanos en Copilco, Coyoacán o consulta nuestro
+        menú.
+      </p>
+      <div class="yc-cta__actions">
+        <a class="yc-btn yc-btn--primary" href="/menu">Conoce nuestro menú</a>
+        <a
+          class="yc-btn yc-btn--cream"
+          href={contact.whatsapp.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Escríbenos por WhatsApp
+        </a>
+        <a
+          class="yc-cta__link"
+          href={contact.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Cómo llegar
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

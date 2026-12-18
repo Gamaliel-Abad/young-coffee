@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MenuIntro from '../components/menu/MenuIntro.astro';
+import CategoryFilter from '../components/menu/CategoryFilter.astro';
+import ProductCatalog from '../components/menu/ProductCatalog.astro';
+import Personalization from '../components/menu/Personalization.astro';
+import Cart from '../components/cart/Cart.astro';
+import OrderInfo from '../components/menu/OrderInfo.astro';
+
+const title = 'Menú | YOUNG COFFEE';
+const description =
+  'Consulta el menú de YOUNG COFFEE en Copilco, Coyoacán: espresso, iced coffee, frappés, bebidas sin café y panadería. Precios en MXN y pedidos por WhatsApp.';
+---
+
+<BaseLayout title={title} description={description}>
+  <MenuIntro />
+  <CategoryFilter />
+  <ProductCatalog />
+  <Personalization />
+  <Cart />
+  <OrderInfo />
+</BaseLayout>

@@ -1,0 +1,72 @@
+---
+import Icon from '../ui/Icon.astro';
+import { contact } from '../../data/contact';
+import { paymentNote, serviceModalities, whatsappOrderSteps } from '../../data/ordering';
+---
+
+<section id="pedidos" class="yc-section yc-order" aria-labelledby="yc-order-title">
+  <div class="yc-container">
+    <h2 id="yc-order-title" class="yc-h2">Pedidos y modalidades de atención</h2>
+
+    <div class="yc-order__grid">
+      <div>
+        <table>
+          <caption>
+            Servicios disponibles en YOUNG COFFEE
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Servicio</th>
+              <th scope="col">Disponibilidad</th>
+              <th scope="col">Descripción</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              serviceModalities.map((service) => (
+                <tr>
+                  <th scope="row">{service.name}</th>
+                  <td>
+                    <span class:list={['yc-yn', service.available ? 'yc-yn--yes' : 'yc-yn--no']}>
+                      {service.available ? 'Sí' : 'No'}
+                    </span>
+                  </td>
+                  <td>{service.description}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="yc-order__steps">
+        <h3 class="yc-h3">Proceso de pedidos por WhatsApp</h3>
+        <ol class="yc-steps" role="list">
+          {
+            whatsappOrderSteps.map((step, index) => (
+              <li>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <p>{step}</p>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="yc-order__pay">
+          <h3 class="yc-h3">Métodos de pago</h3>
+          <p>{paymentNote}</p>
+        </div>
+
+        <a
+          class="yc-btn yc-btn--primary"
+          href={contact.whatsapp.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Escríbenos por WhatsApp
+          <Icon name="whatsapp" size={18} />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

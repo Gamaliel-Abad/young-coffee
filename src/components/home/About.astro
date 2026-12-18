@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../../data/site';
+import { storyPhoto } from '../../data/media';
+
+const aboutFacts = [
+  `Est. ${site.foundedYear}`,
+  'Copilco, Coyoacán',
+  '28 personas',
+  'Wi-Fi gratuito',
+  'A minutos de CU',
+];
+---
+
+<section id="nosotros" class="yc-section yc-about" aria-labelledby="yc-about-title">
+  <div class="yc-container">
+    <div class="yc-about__grid">
+      <div>
+        <h2 id="yc-about-title" class="yc-about__title">
+          No solo vendemos café. <span class="yc-text-orange">Creamos un espacio</span> para que las
+          ideas sucedan.
+        </h2>
+        <ul class="yc-about__facts" role="list" aria-label="YOUNG COFFEE en breve">
+          {aboutFacts.map((fact) => <li>{fact}</li>)}
+        </ul>
+      </div>
+
+      <div class="yc-prose">
+        <p class="yc-prose__lead">{site.longDescription[0]}</p>
+        <p>{site.longDescription[1]}</p>
+        <p>{site.longDescription[2]}</p>
+      </div>
+    </div>
+
+    <div class="yc-history">
+      <figure class="yc-history__media">
+        <Image
+          src={storyPhoto.src}
+          alt={storyPhoto.alt}
+          widths={[480, 720, 960]}
+          sizes="(min-width: 961px) 38vw, (min-width: 640px) 34rem, 92vw"
+          loading="lazy"
+        />
+        <figcaption>{storyPhoto.caption}</figcaption>
+      </figure>
+
+      <div class="yc-history__body">
+        <h3 class="yc-history__title">Nuestra historia</h3>
+        <blockquote class="yc-history__quote">
+          <p>{site.story[2]}</p>
+        </blockquote>
+        <div class="yc-history__cols">
+          <p>{site.story[0]}</p>
+          <p>{site.story[1]}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="yc-diff">
+      <h3 class="yc-h3">¿Qué hace diferente a YOUNG COFFEE?</h3>
+      <ol class="yc-diff__list" role="list">
+        {
+          site.differentiators.map((item) => (
+            <li>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

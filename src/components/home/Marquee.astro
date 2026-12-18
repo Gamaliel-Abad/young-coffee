@@ -1,0 +1,21 @@
+---
+import Icon from '../ui/Icon.astro';
+import { site } from '../../data/site';
+---
+
+<div class="yc-marquee" aria-hidden="true">
+  <div class="yc-marquee__track">
+    {
+      [0, 1].map(() => (
+        <ul class="yc-marquee__group" role="list">
+          {site.brandMessages.map((message) => (
+            <li>
+              <span>{message}</span>
+              <Icon name="spark" size={15} />
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>

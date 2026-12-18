@@ -1,0 +1,44 @@
+---
+import Icon from '../ui/Icon.astro';
+
+/**
+ * Diálogo de personalización por producto.
+ * La estructura es estática; src/scripts/cart.ts pinta las opciones del
+ * catálogo (leche + extras), coloca el recorte del producto que se está
+ * personalizando y calcula el precio del artículo en vivo.
+ */
+---
+
+<dialog class="yc-modal" data-customizer aria-labelledby="yc-customizer-title">
+  <form class="yc-modal__inner" data-customizer-form novalidate>
+    <header class="yc-modal__head">
+      <div class="yc-modal__heading">
+        <h2 id="yc-customizer-title" class="yc-modal__title" data-customizer-name>Personalizar</h2>
+        <p class="yc-modal__base" data-customizer-base></p>
+      </div>
+      <figure class="yc-modal__media" data-customizer-media aria-hidden="true" hidden>
+        <img data-customizer-img alt="" decoding="async" />
+      </figure>
+      <button type="button" class="yc-modal__close" data-customizer-close aria-label="Cerrar">
+        <Icon name="x" size={18} />
+      </button>
+    </header>
+
+    <div class="yc-modal__body" data-customizer-options></div>
+
+    <footer class="yc-modal__foot">
+      <p class="yc-modal__price">
+        Total del artículo:
+        <strong data-customizer-price aria-live="polite">$0 MXN</strong>
+      </p>
+      <div class="yc-modal__actions">
+        <button type="button" class="yc-btn yc-btn--outline yc-btn--sm" data-customizer-close>
+          Cancelar
+        </button>
+        <button type="submit" class="yc-btn yc-btn--primary yc-btn--sm" data-customizer-add>
+          Agregar al carrito
+        </button>
+      </div>
+    </footer>
+  </form>
+</dialog>

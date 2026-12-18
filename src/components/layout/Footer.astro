@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../../data/site';
+import { contact, hours, socialLinks } from '../../data/contact';
+import { categories } from '../../data/menu';
+import { footerExploreNav } from '../../data/navigation';
+import { logo } from '../../data/media';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="yc-footer">
+  <div class="yc-container">
+    <div class="yc-footer__grid">
+      <div class="yc-footer__brand">
+        <a class="yc-logo-plate" href="/">
+          <span class="yc-logo">
+            <Image src={logo.src} alt="YOUNG COFFEE" widths={[320, 640]} sizes="118px" />
+          </span>
+        </a>
+        <p>{site.shortDescription}</p>
+        <p>{site.slogan}</p>
+      </div>
+
+      <nav class="yc-footer__col yc-footer__col--explore" aria-labelledby="yc-foot-explora">
+        <h2 class="yc-footer__title" id="yc-foot-explora">Explora</h2>
+        <ul class="yc-footer__list" role="list">
+          {
+            footerExploreNav.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav class="yc-footer__col yc-footer__col--menu" aria-labelledby="yc-foot-menu">
+        <h2 class="yc-footer__title" id="yc-foot-menu">Menú</h2>
+        <ul class="yc-footer__list" role="list">
+          {
+            categories.map((category) => (
+              <li>
+                <a href={`/menu#${category.id}`}>{category.name}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="yc-footer__col yc-footer__col--contact">
+        <h2 class="yc-footer__title">Contacto</h2>
+        <address>
+          {contact.address.street}<br />
+          {contact.address.neighborhood}<br />
+          {contact.address.borough}, {contact.address.postalCode}<br />
+          {contact.address.city}
+        </address>
+        <ul class="yc-footer__list" role="list">
+          <li><a href={contact.phone.href}>{contact.phone.label}</a></li>
+          <li>
+            <a href={contact.whatsapp.href} target="_blank" rel="noopener noreferrer">
+              WhatsApp {contact.whatsapp.label}
+            </a>
+          </li>
+          <li><a href={contact.email.href}>{contact.email.label}</a></li>
+        </ul>
+      </div>
+
+      <div class="yc-footer__col yc-footer__col--hours">
+        <h2 class="yc-footer__title">Horarios</h2>
+        <ul class="yc-footer__list yc-footer__list--hours" role="list">
+          {
+            hours.map((item) => (
+              <li>
+                <span class="yc-footer__day">{item.day}: </span>
+                <span class="yc-footer__time">{item.time}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="yc-footer__col yc-footer__col--social">
+        <h2 class="yc-footer__title">Redes</h2>
+        <ul class="yc-footer__list" role="list">
+          {
+            socialLinks.map((social) => (
+              <li>
+                <a href={social.url} target="_blank" rel="noopener noreferrer">
+                  {social.name} {social.handle}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <p class="yc-footer__wordmark" aria-hidden="true">YOUNG <span>COFFEE</span></p>
+
+    <div class="yc-footer__legal">
+      <p>
+        © {year}
+        {site.name} · Copilco, Coyoacán, CDMX · Proyecto de demostración con datos ficticios.
+      </p>
+    </div>
+  </div>
+</footer>

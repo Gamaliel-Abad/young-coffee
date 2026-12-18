@@ -1,0 +1,113 @@
+---
+import { getImage } from 'astro:assets';
+import '../styles/global.css';
+import '../styles/mobile.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import Customizer from '../components/cart/Customizer.astro';
+import { site } from '../data/site';
+import { contact } from '../data/contact';
+import { canCustomizeProduct, personalizations, products } from '../data/menu';
+import { getCutout, logo } from '../data/media';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+
+/**
+ * Catálogo que consume el carrito en el cliente (fuente de verdad: src/data/menu.ts).
+ * Solo viaja lo necesario: id, nombre, precio base, si admite personalización,
+ * URL optimizada (320 px, WebP) del recorte para el diálogo de personalización,
+ * opciones de personalización y número de WhatsApp.
+ */
+const previewImages = new Map<string, string>();
+await Promise.all(
+  products
+    .filter((product) => canCustomizeProduct(product))
+    .map(async (product) => {
+      const cutout = getCutout(product.id);
+      if (!cutout) return;
+      const optimized = await getImage({ src: cutout.src, width: 320, format: 'webp' });
+      previewImages.set(product.id, optimized.src);
+    }),
+);
+
+const catalog = {
+  whatsapp: contact.whatsapp.number,
+  products: products.map((product) => ({
+    id: product.id,
+    name: product.name,
+    price: product.price,
+    customizable: canCustomizeProduct(product),
+    image: previewImages.get(product.id) ?? null,
+  })),
+  personalizations: personalizations.map((option) => ({
+    id: option.id,
+    name: option.name,
+    ...(option.shortName ? { shortName: option.shortName } : {}),
+    priceDelta: option.priceDelta,
+    group: option.group,
+    ...(option.choices ? { choices: [...option.choices] } : {}),
+  })),
+};
+const catalogJson = JSON.stringify(catalog).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="es-MX" class="yc-html">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href={logo.src.src} />
+    <meta name="theme-color" content="#FFF3DF" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+  </head>
+  <body class="yc-body">
+    <a class="yc-skip" href="#contenido">Saltar al contenido</a>
+    <Header />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+
+    <Customizer />
+
+    <div class="yc-toast" data-cart-toast role="status" aria-live="polite" hidden>
+      <span data-cart-toast-text></span>
+      <a class="yc-toast__link" href="/menu#carrito">Ver carrito</a>
+    </div>
+
+    <script type="application/json" data-cart-catalog is:inline set:html={catalogJson}></script>
+
+    <script>
+      const header = document.querySelector('.yc-header');
+      if (header) {
+        const setHeight = () =>
+          document.documentElement.style.setProperty(
+            '--yc-header-h',
+            `${(header as HTMLElement).offsetHeight}px`,
+          );
+        setHeight();
+        new ResizeObserver(setHeight).observe(header);
+      }
+    </script>
+
+    <script>
+      import { initCart } from '../scripts/cart';
+      initCart();
+    </script>
+  </body>
+</html>

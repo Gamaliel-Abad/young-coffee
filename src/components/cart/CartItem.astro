@@ -1,0 +1,50 @@
+---
+import Icon from '../ui/Icon.astro';
+import { formatPrice } from '../../utils/format';
+
+/** Datos mínimos para pintar una línea; el cliente la rellena al clonar la plantilla. */
+interface TemplateItem {
+  productId: string;
+  name: string;
+  unitPrice: number;
+  quantity: number;
+}
+
+interface Props {
+  item?: TemplateItem;
+}
+
+const {
+  item = { productId: '', name: '', unitPrice: 0, quantity: 1 },
+} = Astro.props;
+---
+
+<li class="yc-cart-item" data-cart-item data-product-id={item.productId}>
+  <div class="yc-cart-item__info">
+    <h3 class="yc-cart-item__name" data-cart-item-name>{item.name}</h3>
+    <p class="yc-cart-item__unit">
+      <span data-cart-item-unit-price>{item.unitPrice > 0 ? formatPrice(item.unitPrice) : ''}</span
+      >{' '}c/u
+    </p>
+    <ul class="yc-cart-item__options" data-cart-item-options role="list" hidden></ul>
+    <button type="button" class="yc-cart-item__edit" data-cart-action="edit" hidden>
+      <Icon name="pencil" size={13} />
+      Editar opciones
+    </button>
+  </div>
+  <div class="yc-cart-item__qty" role="group" aria-label="Cantidad">
+    <button type="button" data-cart-action="decrement" aria-label="Disminuir cantidad">
+      <Icon name="minus" size={14} />
+    </button>
+    <output data-cart-item-quantity>{item.quantity}</output>
+    <button type="button" data-cart-action="increment" aria-label="Aumentar cantidad">
+      <Icon name="plus" size={14} />
+    </button>
+  </div>
+  <p class="yc-cart-item__subtotal" data-cart-item-subtotal>
+    {item.unitPrice > 0 ? formatPrice(item.unitPrice * item.quantity) : ''}
+  </p>
+  <button type="button" class="yc-cart-item__remove" data-cart-action="remove">
+    <Icon name="trash" size={18} />
+  </button>
+</li>

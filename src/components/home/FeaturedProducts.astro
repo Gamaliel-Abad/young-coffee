@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import { canCustomizeProduct, featuredProducts, getCategory } from '../../data/menu';
+import { getCutout } from '../../data/media';
+import { formatPrice } from '../../utils/format';
+---
+
+<section id="destacados" class="yc-section yc-featured" aria-labelledby="yc-featured-title">
+  <div class="yc-container">
+    <div class="yc-featured__head">
+      <h2 id="yc-featured-title" class="yc-h2">Productos destacados</h2>
+      <a class="yc-btn yc-btn--night yc-btn--sm" href="/menu">Ver menú completo</a>
+    </div>
+
+    <div class="yc-pgrid">
+      {
+        featuredProducts.map((product) => {
+          const cutout = getCutout(product.id);
+          const customizable = canCustomizeProduct(product);
+          return (
+            <article class="yc-pcard">
+              {cutout && (
+                <figure class="yc-pcard__media">
+                  <Image
+                    src={cutout.src}
+                    alt={cutout.alt}
+                    widths={[320, 560]}
+                    sizes="(min-width: 64rem) 18rem, 70vw"
+                    loading="lazy"
+                  />
+                </figure>
+              )}
+              <div class="yc-pcard__body">
+                <h3 class="yc-pcard__name">{product.name}</h3>
+                <p class="yc-pcard__desc">{product.featuredDescription}</p>
+                <div class="yc-pcard__foot">
+                  <p class="yc-pcard__price">
+                    <strong>{formatPrice(product.price)}</strong>
+                    <span>{getCategory(product.categoryId).name}</span>
+                  </p>
+                  <div class="yc-pcard__actions">
+                    <button
+                      type="button"
+                      class="yc-add"
+                      data-cart-add={product.id}
+                      aria-label={`Agregar ${product.name} al carrito`}
+                    >
+                      Agregar
+                      <Icon name="plus" size={15} />
+                    </button>
+                    {customizable && (
+                      <button
+                        type="button"
+                        class="yc-customize"
+                        data-cart-customize={product.id}
+                        aria-label={`Personalizar ${product.name}`}
+                      >
+                        <Icon name="sliders" size={15} />
+                        Personalizar
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,64 @@
+# ==========================================================================
+# YOUNG COFFEE — Archivos que NO se suben al repositorio
+# ==========================================================================
+
+# ── Dependencias ──────────────────────────────────────────────────────────
+node_modules/
+.pnp/
+.pnp.*
+.yarn/
+
+# ── Compilación y caché de Astro / Vite ───────────────────────────────────
+dist/
+.astro/
+.vite/
+.cache/
+.parcel-cache/
+.eslintcache
+*.tsbuildinfo
+
+# ── Variables de entorno (secretos) ───────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Archivo local y artefactos de herramientas ────────────────────────────
+# _archivo/: fase 1, propuestas descartadas, comparador y fuentes viejas (no entra al build)
+_archivo/
+# .playwright-mcp/: capturas, snapshots y logs de revisión con Playwright
+.playwright-mcp/
+# .impeccable/: estado local del asistente de diseño
+.impeccable/
+
+# ── Registros y temporales ────────────────────────────────────────────────
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.local
+coverage/
+.temp/
+.tmp/
+tmp/
+
+# ── Editores, agentes y sistema operativo ─────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.opencode/
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ── Despliegue (si se agrega configuración local de plataformas) ──────────
+.vercel/
+.netlify/

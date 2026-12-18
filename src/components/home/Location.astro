@@ -1,0 +1,118 @@
+---
+import Icon from '../ui/Icon.astro';
+import { contact, hours, hoursSpecialNote, socialLinks } from '../../data/contact';
+---
+
+<section id="ubicacion" class="yc-section yc-loc" aria-labelledby="yc-loc-title">
+  <div class="yc-container yc-loc__grid">
+    <div class="yc-loc__main">
+      <h2 id="yc-loc-title" class="yc-h2">Encuéntranos en Copilco</h2>
+      <address class="yc-address">
+        <span class="yc-address__line1">{contact.address.street}</span>
+        <span>{contact.address.neighborhood}</span>
+        <span>{contact.address.borough}, {contact.address.postalCode}</span>
+        <span>{contact.address.city}</span>
+      </address>
+      <p class="yc-loc__ref">{contact.reference}.</p>
+      <p class="yc-loc__dir">{contact.directions}</p>
+      <div class="yc-loc__actions">
+        <a
+          class="yc-btn yc-btn--primary"
+          href={contact.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Cómo llegar
+        </a>
+        <a
+          class="yc-btn yc-btn--outline"
+          href={contact.whatsapp.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Escríbenos por WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="yc-loc__side">
+      <div class="yc-hours-card">
+        <h3>Horarios</h3>
+        <table class="yc-hours">
+          <caption class="yc-sr-only">Horario de atención por día</caption>
+          <tbody>
+            {
+              hours.map((item) => (
+                <tr>
+                  <th scope="row">{item.day}</th>
+                  <td>{item.time}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="yc-hours-card__note">
+          <strong>{hoursSpecialNote.label}:</strong> {hoursSpecialNote.text}
+        </p>
+      </div>
+
+      <ul class="yc-contact-pills" role="list" aria-label="Contacto">
+        <li>
+          <a href={contact.phone.href}>
+            <Icon name="phone" size={16} />
+            {contact.phone.label}
+          </a>
+        </li>
+        <li>
+          <a href={contact.whatsapp.href} target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" size={16} />
+            WhatsApp
+          </a>
+        </li>
+        <li>
+          <a href={contact.email.href}>
+            <Icon name="mail" size={16} />
+            {contact.email.label}
+          </a>
+        </li>
+      </ul>
+
+      <div class="yc-loc__social">
+        <h3 class="yc-loc__social-title" id="yc-loc-social-title">Síguenos en redes</h3>
+        <ul class="yc-social-btns" role="list" aria-labelledby="yc-loc-social-title">
+          {
+            socialLinks.map((social) => (
+              <li>
+                <a
+                  class="yc-btn yc-btn--social"
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${social.name} de YOUNG COFFEE (${social.handle})`}
+                >
+                  <Icon name={social.id} size={18} />
+                  {social.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <figure class="yc-map">
+      <div class="yc-map__frame">
+        <iframe
+          src={contact.mapsEmbedUrl}
+          title={`Mapa interactivo de Google Maps con la ubicación de YOUNG COFFEE en ${contact.address.full}`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+      </div>
+      <figcaption>
+        Ubicación referencial en Copilco, Coyoacán. Si el mapa no carga,{" "}
+        <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer">ábrelo en Google Maps</a>.
+      </figcaption>
+    </figure>
+  </div>
+</section>

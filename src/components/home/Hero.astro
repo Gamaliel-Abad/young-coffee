@@ -1,0 +1,69 @@
+---
+import { site } from '../../data/site';
+import { backgrounds } from '../../data/media';
+
+const heroBg = backgrounds.hero;
+---
+
+<section class="yc-hero" aria-labelledby="yc-hero-title">
+  <picture class="yc-hero__media">
+    <source media="(min-width: 48rem)" srcset={heroBg.desktop.src} />
+    <img
+      src={heroBg.mobile.src}
+      alt={heroBg.alt}
+      width={heroBg.mobile.width}
+      height={heroBg.mobile.height}
+      fetchpriority="high"
+    />
+  </picture>
+
+  <div class="yc-container yc-hero__inner">
+    <div class="yc-hero__copy">
+      <h1 id="yc-hero-title" class="yc-hero__title">
+        <span class="yc-hero__line">Café,</span>
+        <span class="yc-hero__line yc-hero__line--orange">creatividad</span>
+        <span class="yc-hero__line">y <span class="yc-hero__line--gold">conexión.</span></span>
+      </h1>
+      <p class="yc-hero__lead">{site.shortDescription}</p>
+      <div class="yc-hero__actions">
+        <a class="yc-btn yc-btn--primary" href="/menu">Conoce nuestro menú</a>
+        <a class="yc-btn yc-btn--cream" href="#ubicacion">Cómo llegar</a>
+      </div>
+    </div>
+
+    <ul class="yc-hero__meta" role="list">
+      <li>{site.location}</li>
+      <li>Desde {site.foundedYear}</li>
+      <li>Wi-Fi gratuito para clientes</li>
+    </ul>
+  </div>
+
+  <div class="yc-sticker" aria-hidden="true">
+    <svg viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="80" fill="#FFB51B"></circle>
+      <defs>
+        <path
+          id="yc-sticker-path"
+          d="M80,80 m-57,0 a57,57 0 1,1 114,0 a57,57 0 1,1 -114,0"
+        ></path>
+      </defs>
+      <text
+        font-family="Karla, sans-serif"
+        font-size="11"
+        font-weight="800"
+        letter-spacing="1.7"
+        fill="#240E05"
+      >
+        <textPath href="#yc-sticker-path" startOffset="0"
+          >CAFÉ · CREATIVIDAD · CONEXIÓN · YOUNG COFFEE ·</textPath
+        >
+      </text>
+      <path
+        d="M80,58 C82,71 89,78 102,80 C89,82 82,89 80,102 C78,89 71,82 58,80 C71,78 78,71 80,58 Z"
+        fill="#FF6500"
+        stroke="#240E05"
+        stroke-width="2.4"
+        stroke-linejoin="round"></path>
+    </svg>
+  </div>
+</section>

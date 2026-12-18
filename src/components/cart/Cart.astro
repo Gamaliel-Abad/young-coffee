@@ -1,0 +1,96 @@
+---
+import Icon from '../ui/Icon.astro';
+import CartItem from './CartItem.astro';
+import CartSummary from './CartSummary.astro';
+
+/**
+ * Sección del carrito de WhatsApp.
+ * El marcado es el contenedor y la plantilla de línea; la lógica cliente
+ * (src/scripts/cart.ts) lee y pinta el estado usando los ganchos `data-cart-*`
+ * documentados en src/types/cart.ts.
+ */
+const templateItem = {
+  productId: '',
+  name: '',
+  unitPrice: 0,
+  quantity: 1,
+};
+---
+
+<section id="carrito" class="yc-cart-sec" aria-labelledby="yc-cart-title" data-cart>
+  <div class="yc-container">
+    <h2 id="yc-cart-title" class="yc-h2">Tu carrito</h2>
+    <p class="yc-cart-sec__hint">
+      Agrega productos, ajusta cantidades y opciones, y finaliza tu pedido por WhatsApp.
+    </p>
+    <p class="yc-sr-only" role="status" aria-live="polite" data-cart-live></p>
+    <p class="yc-sr-only" role="status" aria-live="polite" data-order-copy-status></p>
+
+    <div class="yc-cart-grid">
+      <div class="yc-cart-panel">
+        <p class="yc-cart-empty" data-cart-empty>
+          <Icon name="cup" size={30} />
+          <span>Tu carrito está vacío. Agrega productos del menú para comenzar tu pedido.</span>
+        </p>
+
+        <ul class="yc-cart-items" data-cart-items aria-label="Productos en el carrito" role="list">
+        </ul>
+
+        <template data-cart-item-template>
+          <CartItem item={templateItem} />
+        </template>
+
+        <div class="yc-cart-panel__foot" hidden>
+          <button type="button" class="yc-cart-clear" data-cart-clear hidden>Vaciar carrito</button>
+        </div>
+      </div>
+
+      <CartSummary />
+    </div>
+  </div>
+
+  <dialog
+    class="yc-modal yc-order-modal"
+    data-order-dialog
+    aria-labelledby="yc-order-dialog-title"
+    aria-describedby="yc-order-dialog-desc"
+  >
+    <div class="yc-modal__inner yc-order-modal__inner">
+      <header class="yc-order-modal__head">
+        <p class="yc-order-modal__eyebrow">Pedido listo</p>
+        <button type="button" class="yc-modal__close" data-order-dialog-close aria-label="Cerrar">
+          <Icon name="x" size={18} />
+        </button>
+      </header>
+
+      <div class="yc-order-modal__body">
+        <h2 id="yc-order-dialog-title" class="yc-order-modal__title">Este es tu código de pedido</h2>
+        <p id="yc-order-dialog-desc" class="yc-order-modal__lead">
+          Preséntalo en la barra al recoger tu pedido. Al continuar, tu mensaje de WhatsApp lo llevará
+          incluido.
+        </p>
+        <p class="yc-order-modal__code" data-order-dialog-code></p>
+        <div class="yc-order-modal__meta">
+          <p class="yc-order-modal__name">
+            Pedido a nombre de <strong data-order-dialog-name></strong>
+          </p>
+          <button type="button" class="yc-order-modal__copy yc-copy-btn" data-order-copy>
+            <Icon name="copy" size={15} class="yc-copy-btn__copy" />
+            <Icon name="check" size={15} class="yc-copy-btn__done" />
+            <span data-order-copy-label>Copiar código</span>
+          </button>
+        </div>
+      </div>
+
+      <footer class="yc-order-modal__foot">
+        <button type="button" class="yc-btn yc-btn--outline yc-btn--sm" data-order-dialog-close>
+          Volver
+        </button>
+        <button type="button" class="yc-btn yc-btn--primary yc-btn--sm" data-order-continue>
+          Continuar a WhatsApp
+          <Icon name="whatsapp" size={18} />
+        </button>
+      </footer>
+    </div>
+  </dialog>
+</section>

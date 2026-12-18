@@ -1,0 +1,74 @@
+---
+import { promotions } from '../../data/promotions';
+import { backgrounds } from '../../data/media';
+
+const promoBg = backgrounds.promociones;
+const friday = promotions.find((promotion) => promotion.id === 'friday-mood');
+const otherPromos = promotions.filter((promotion) => promotion.id !== 'friday-mood');
+const promoModifier: Record<string, string> = {
+  'promo-student': 'student',
+  'coffee-combo': 'combo',
+  'mocha-monday': 'monday',
+  'cold-brew-thursday': 'thursday',
+};
+---
+
+<section id="promociones" class="yc-section yc-promos" aria-labelledby="yc-promos-title">
+  <div class="yc-container">
+    <div class="yc-section-head">
+      <h2 id="yc-promos-title" class="yc-h2">Promociones</h2>
+      <p class="yc-promos__lead">Promociones especiales para la comunidad universitaria.</p>
+    </div>
+
+    {
+      friday && (
+        <article class="yc-friday">
+          <picture class="yc-friday__media">
+            <source media="(min-width: 48rem)" srcset={promoBg.desktop.src} />
+            <img
+              src={promoBg.mobile.src}
+              alt={promoBg.alt}
+              width={promoBg.mobile.width}
+              height={promoBg.mobile.height}
+              loading="lazy"
+            />
+          </picture>
+          <div class="yc-friday__inner">
+            <div class="yc-friday__copy">
+              <h3 class="yc-friday__name">{friday.name}</h3>
+              <p class="yc-friday__desc">{friday.description}</p>
+              {friday.conditions.length > 0 && (
+                <ul class="yc-conditions" role="list">
+                  {friday.conditions.map((condition) => (
+                    <li>{condition}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        </article>
+      )
+    }
+
+    <div class="yc-promos__grid">
+      {
+        otherPromos.map((promotion) => (
+          <article class:list={['yc-promo', `yc-promo--${promoModifier[promotion.id] ?? 'thursday'}`]}>
+            <h3 class="yc-promo__name">{promotion.name}</h3>
+            <p class="yc-promo__desc">{promotion.description}</p>
+            {promotion.highlight && (
+              <p class="yc-promo__highlight">{promotion.highlight.replace(' MXN.', '\u00A0MXN.')}</p>
+            )}
+            {promotion.conditions.length > 0 && (
+              <ul class="yc-conditions" role="list">
+                {promotion.conditions.map((condition) => (
+                  <li>{condition}</li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

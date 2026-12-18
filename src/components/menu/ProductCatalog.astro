@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import { canCustomizeProduct, categories, getProductsByCategory } from '../../data/menu';
+import { getCutout } from '../../data/media';
+import { formatPrice } from '../../utils/format';
+---
+
+<div class="yc-catalog">
+  <div class="yc-container">
+    {
+      categories.map((category) => (
+        <section
+          id={category.id}
+          class="yc-cat"
+          data-yc-cat={category.id}
+          aria-labelledby={`yc-cat-${category.id}`}
+        >
+          <div class="yc-cat__head">
+            <h2 id={`yc-cat-${category.id}`} class="yc-cat__title">
+              {category.name}
+            </h2>
+            <span class="yc-cat__count">
+              {getProductsByCategory(category.id).length} productos
+            </span>
+          </div>
+
+          <div class="yc-menu-grid">
+            {getProductsByCategory(category.id).map((product) => {
+              const cutout = getCutout(product.id);
+              const customizable = canCustomizeProduct(product);
+              return (
+                  <article
+                    class:list={['yc-mcard', product.featured && 'yc-mcard--featured']}
+                    data-product-id={product.id}
+                  >
+                  {cutout && (
+                    <figure class="yc-mcard__media">
+                      {cutout.plate ? (
+                        <picture class="yc-mcard__picture">
+                          <source
+                            media="(max-width: 767.98px)"
+                            srcset={cutout.plate.src}
+                            type="image/webp"
+                          />
+                          <Image
+                            src={cutout.src}
+                            alt={cutout.alt}
+                            widths={[320, 560]}
+                            sizes="(min-width: 64rem) 22rem, (min-width: 44rem) 44vw, 92vw"
+                            loading="lazy"
+                          />
+                        </picture>
+                      ) : (
+                        <Image
+                          src={cutout.src}
+                          alt={cutout.alt}
+                          widths={[320, 560]}
+                          sizes="(min-width: 64rem) 22rem, (min-width: 44rem) 44vw, 92vw"
+                          loading="lazy"
+                        />
+                      )}
+                    </figure>
+                  )}
+                  <div class="yc-mcard__body">
+                    <h3 class="yc-mcard__name">{product.name}</h3>
+                    <p class="yc-mcard__desc">{product.description}</p>
+                    <div class="yc-mcard__foot">
+                      <p class="yc-mcard__price">{formatPrice(product.price)}</p>
+                      <div class="yc-mcard__actions">
+                        <button
+                          type="button"
+                          class="yc-add"
+                          data-cart-add={product.id}
+                          aria-label={`Agregar ${product.name} al carrito`}
+                        >
+                          Agregar
+                          <Icon name="plus" size={15} />
+                        </button>
+                        {customizable && (
+                          <button
+                            type="button"
+                            class="yc-customize"
+                            data-cart-customize={product.id}
+                            aria-label={`Personalizar ${product.name}`}
+                          >
+                            <Icon name="sliders" size={15} />
+                            Personalizar
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    <p class="yc-mcard__tags">
+                      {product.available ? 'Disponible' : 'No disponible'}
+                      {product.featured ? ' · Destacado' : ''}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</div>

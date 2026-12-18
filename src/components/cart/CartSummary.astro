@@ -1,0 +1,63 @@
+---
+import Icon from '../ui/Icon.astro';
+import { formatPrice } from '../../utils/format';
+---
+
+<aside class="yc-summary" data-cart-summary aria-label="Resumen del pedido">
+  <h3 class="yc-summary__title">Resumen del pedido</h3>
+  <dl class="yc-summary__totals">
+    <div>
+      <dt>Artículos</dt>
+      <dd data-cart-items-count>0</dd>
+    </div>
+    <div class="yc-summary__total-row">
+      <dt>Total</dt>
+      <dd data-cart-total>{formatPrice(0)}</dd>
+    </div>
+  </dl>
+  <p class="yc-summary__note">
+    El pedido se confirma con nuestro equipo por WhatsApp y se recoge en la cafetería.
+  </p>
+
+  <div class="yc-order-name">
+    <label class="yc-order-name__label" for="yc-order-name">Tu nombre</label>
+    <input
+      class="yc-order-name__input"
+      id="yc-order-name"
+      name="order-name"
+      type="text"
+      inputmode="text"
+      autocomplete="given-name"
+      maxlength="40"
+      placeholder="Ej. Jessica"
+      aria-describedby="yc-order-name-help yc-order-name-error"
+      data-order-name
+    />
+    <p class="yc-order-name__help" id="yc-order-name-help">
+      Con tu nombre y la fecha de hoy creamos tu código de pedido para la barra.
+    </p>
+    <p class="yc-order-name__error" id="yc-order-name-error" data-order-name-error role="alert" hidden>
+      Escribe tu nombre para generar tu código de pedido.
+    </p>
+  </div>
+
+  <div class="yc-order-code" data-order-code-panel hidden>
+    <div class="yc-order-code__top">
+      <p class="yc-order-code__eyebrow">Tu código de pedido</p>
+      <button type="button" class="yc-order-code__copy yc-copy-btn" data-order-copy>
+        <Icon name="copy" size={14} class="yc-copy-btn__copy" />
+        <Icon name="check" size={14} class="yc-copy-btn__done" />
+        <span data-order-copy-label>Copiar</span>
+      </button>
+    </div>
+    <p class="yc-order-code__value" data-order-code-value></p>
+    <p class="yc-order-code__hint">
+      Preséntalo en la barra al recoger tu pedido. También lo enviamos en tu mensaje de WhatsApp.
+    </p>
+  </div>
+
+  <button type="button" class="yc-btn yc-btn--primary yc-summary__cta" data-cart-checkout disabled>
+    Finalizar pedido por WhatsApp
+    <Icon name="whatsapp" size={18} />
+  </button>
+</aside>

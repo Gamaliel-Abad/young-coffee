@@ -1,0 +1,29 @@
+---
+import { categories, products } from '../../data/menu';
+---
+
+<section class="yc-menu-intro" aria-labelledby="yc-menu-title">
+  <svg class="yc-menu-intro__spark" viewBox="0 0 120 120" aria-hidden="true">
+    <path
+      d="M60 4c4 30 22 48 52 52-30 4-48 22-52 52-4-30-22-48-52-52C38 52 56 34 60 4Z"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="4"
+      stroke-linejoin="round"></path>
+  </svg>
+  <div class="yc-container yc-menu-intro__grid">
+    <h1 id="yc-menu-title" class="yc-menu-intro__title">Menú</h1>
+    <div>
+      <p class="yc-menu-intro__lead">
+        Bebidas preparadas al momento con ingredientes seleccionados, panadería y opciones sin
+        café.
+      </p>
+      <p class="yc-menu-intro__note">Todos los precios se expresan en pesos mexicanos (MXN).</p>
+      <ul class="yc-menu-intro__chips" role="list">
+        <li>{categories.length} categorías</li>
+        <li>{products.length} productos</li>
+        <li>Pedidos por WhatsApp</li>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+---
+import { categories } from '../../data/menu';
+---
+
+<nav class="yc-filterbar" aria-label="Categorías del menú">
+  <div class="yc-container yc-filterbar__inner">
+    <button type="button" class="yc-filter" data-yc-filter="all" aria-pressed="true">Todo</button>
+    {
+      categories.map((category) => (
+        <button type="button" class="yc-filter" data-yc-filter={category.id} aria-pressed="false">
+          {category.name}
+        </button>
+      ))
+    }
+  </div>
+</nav>
+
+<script>
+  const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-yc-filter]'));
+  const catSections = Array.from(document.querySelectorAll<HTMLElement>('[data-yc-cat]'));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const phoneLayout = window.matchMedia('(max-width: 767.98px)');
+
+  filters.forEach((button) => {
+    button.addEventListener('click', () => {
+      const value = button.dataset.ycFilter ?? 'all';
+      filters.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      catSections.forEach((section) => {
+        section.hidden = value !== 'all' && section.dataset.ycCat !== value;
+      });
+
+      // En teléfono el filtro queda fijo: llevar la categoría elegida justo
+      // debajo de las barras fijas para no quedar perdido en el catálogo.
+      // En escritorio se conserva el comportamiento original (sin desplazamiento).
+      if (!phoneLayout.matches) return;
+      const target =
+        value === 'all'
+          ? catSections[0]
+          : catSections.find((section) => section.dataset.ycCat === value);
+      target?.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+</script>

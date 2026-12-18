@@ -1,0 +1,138 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import { mainNav } from '../../data/navigation';
+import { contact } from '../../data/contact';
+import { logo } from '../../data/media';
+
+const pathname = Astro.url.pathname;
+const isHome = pathname === '/' || pathname === '';
+const isMenu = pathname.startsWith('/menu');
+---
+
+<header class="yc-header">
+  <div class="yc-container yc-header__inner">
+    <a class="yc-logo-plate" href="/">
+      <span class="yc-logo">
+        <Image src={logo.src} alt="YOUNG COFFEE" widths={[320, 640]} sizes="128px" />
+      </span>
+    </a>
+
+    <nav class="yc-nav" aria-label="Navegación principal">
+      {
+        mainNav.map((link) => (
+          <a href={link.href} aria-current={link.href === '/' && isHome ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="yc-header__actions">
+      <a
+        class="yc-btn yc-btn--primary yc-btn--sm"
+        href="/menu"
+        aria-current={isMenu ? 'page' : undefined}
+      >
+        Menú
+      </a>
+      <a class="yc-cart" href="/menu#carrito" aria-label="Carrito de compras, vacío" data-cart-link>
+        <Icon name="bag" size={18} />
+        <span class="yc-cart__label">Carrito</span>
+        <span class="yc-cart__badge" data-cart-count>0</span>
+      </a>
+      <button
+        type="button"
+        class="yc-burger"
+        data-yc-drawer-open
+        aria-haspopup="dialog"
+        aria-controls="yc-drawer"
+        aria-expanded="false"
+        aria-label="Abrir navegación"
+      >
+        <Icon name="menu" size={20} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog id="yc-drawer" class="yc-drawer" data-yc-drawer aria-labelledby="yc-drawer-title">
+  <div class="yc-drawer__sheet">
+    <div class="yc-drawer__head">
+      <p class="yc-drawer__kicker" id="yc-drawer-title">Explora YOUNG COFFEE</p>
+      <button type="button" class="yc-drawer__close" data-yc-drawer-close aria-label="Cerrar navegación">
+        <Icon name="x" size={20} />
+      </button>
+    </div>
+
+    <nav aria-label="Navegación móvil">
+      <ul class="yc-drawer__list" role="list">
+        {
+          mainNav.map((link, index) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={link.href === '/' && isHome ? 'page' : undefined}
+              >
+                <span class="yc-drawer__idx">{String(index + 1).padStart(2, '0')}</span>
+                <span class="yc-drawer__label">{link.label}</span>
+                <Icon name="arrow-up-right" size={18} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="yc-drawer__foot">
+      <a class="yc-btn yc-btn--primary" href="/menu">Ver menú completo</a>
+      <a
+        class="yc-drawer__wa"
+        href={contact.whatsapp.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="whatsapp" size={17} />
+        WhatsApp {contact.whatsapp.label}
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const drawer = document.querySelector<HTMLDialogElement>('[data-yc-drawer]');
+  const openers = document.querySelectorAll<HTMLButtonElement>('[data-yc-drawer-open]');
+
+  if (drawer) {
+    const setExpanded = (value: boolean) =>
+      openers.forEach((button) => button.setAttribute('aria-expanded', String(value)));
+
+    openers.forEach((button) => {
+      button.addEventListener('click', () => {
+        if (drawer.open) return;
+        if (typeof drawer.showModal === 'function') drawer.showModal();
+        else drawer.setAttribute('open', '');
+        document.documentElement.classList.add('yc-modal-open');
+        setExpanded(true);
+      });
+    });
+
+    drawer.querySelectorAll<HTMLElement>('[data-yc-drawer-close]').forEach((button) => {
+      button.addEventListener('click', () => drawer.close());
+    });
+
+    // Cerrar al tocar fuera de la hoja (sobre el fondo del diálogo).
+    drawer.addEventListener('click', (event) => {
+      if (event.target === drawer) drawer.close();
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => drawer.close());
+    });
+
+    drawer.addEventListener('close', () => {
+      document.documentElement.classList.remove('yc-modal-open');
+      setExpanded(false);
+    });
+  }
+</script>

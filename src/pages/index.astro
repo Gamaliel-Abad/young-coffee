@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import Marquee from '../components/home/Marquee.astro';
+import About from '../components/home/About.astro';
+import FeaturedProducts from '../components/home/FeaturedProducts.astro';
+import Promotions from '../components/home/Promotions.astro';
+import Experience from '../components/home/Experience.astro';
+import Location from '../components/home/Location.astro';
+import CallToAction from '../components/home/CallToAction.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title={site.seo.title} description={site.seo.description}>
+  <Hero />
+  <Marquee />
+  <About />
+  <FeaturedProducts />
+  <Promotions />
+  <Experience />
+  <Location />
+  <CallToAction />
+</BaseLayout>

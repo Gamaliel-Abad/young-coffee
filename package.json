@@ -1,0 +1,21 @@
+{
+  "name": "young-coffee",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sitio web de YOUNG COFFEE — Fase 1: estructura, contenido y organización de datos.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

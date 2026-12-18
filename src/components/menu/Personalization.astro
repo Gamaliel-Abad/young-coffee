@@ -1,0 +1,25 @@
+---
+import { personalizations } from '../../data/menu';
+import { formatPrice } from '../../utils/format';
+---
+
+<section id="personalizacion" class="yc-extras" aria-labelledby="yc-extras-title">
+  <div class="yc-container">
+    <div class="yc-extras__top">
+      <h2 id="yc-extras-title" class="yc-h2">Personalización</h2>
+      <p class="yc-extras__desc">Opciones disponibles para personalizar tu bebida.</p>
+    </div>
+    <ul class="yc-extras__list" role="list">
+      {
+        personalizations.map((item) => (
+          <li>
+            <span>{item.name}</span>
+            <strong>
+              {item.priceDelta === 0 ? 'Sin costo adicional' : `+${formatPrice(item.priceDelta)}`}
+            </strong>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
