@@ -32,6 +32,8 @@ El sitio es **100 % estático** (Astro `output: "static"`): no usa adaptador de 
 
 Así, `npm run build` genera `dist/` y `wrangler deploy` (el comando que ejecuta Cloudflare Workers Builds) publica esa carpeta como **assets estáticos**, sin buscar un entry-point de Worker. El archivo evita que Wrangler intente autoconfigurar el proyecto con `astro add cloudflare` (que en un sitio estático no genera `_worker.js` y terminaba en `Missing entry-point to Worker script or to assets directory`). Para desplegar manualmente: `npm run build` y luego `npx wrangler deploy` (o `npx wrangler deploy --dry-run` para validar sin publicar).
 
+En Cloudflare Workers Builds el proyecto debe apuntar a la rama `main` y desplegar el último commit (que incluye `wrangler.jsonc`). Si el log del build muestra `Configuring project for Astro with "astro add cloudflare"` y luego el error `Missing entry-point to Worker script or to assets directory`, ese build corrió sin `wrangler.jsonc` (un commit anterior o un “Retry” de un build viejo): lanza un deploy nuevo desde el último commit de `main`. Como alternativa que salta la autoconfiguración de Wrangler, en la configuración de builds del Worker puedes fijar el **Deploy command** a `npx wrangler deploy --assets=./dist --name=young-coffee --compatibility-date=2026-12-16`.
+
 ## Páginas
 
 | Ruta | Secciones (en orden) |
